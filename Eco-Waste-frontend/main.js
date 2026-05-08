@@ -1,3 +1,22 @@
+// ==============================
+// API Configuration
+// ==============================
+const API_CONFIG = {
+    // Auto-detect environment
+    isDevelopment: window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1',
+    
+    // Get API URL based on environment
+    getApiUrl: function() {
+        // For Cloudflare Pages deployment, use the environment variable or Railway URL
+        if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+            // Production: Use Railway backend URL
+            return 'https://your-railway-backend-url.railway.app/api';
+        }
+        // Development: Use localhost
+        return 'http://localhost:8080/api';
+    }
+};
+
 document.addEventListener('DOMContentLoaded', () => {
 
     // ==============================
@@ -37,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 pickupDate: document.getElementById('pickup-date').value
             };
 
-            fetch("http://localhost:8080/api/contact/submit", {
+            fetch(API_CONFIG.getApiUrl() + "/contact/submit", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -62,7 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const blogContainer = document.getElementById("blog-container");
 
     if (blogContainer) {
-        fetch("http://localhost:8080/api/blogs")
+        fetch(API_CONFIG.getApiUrl() + "/blogs")
             .then(response => response.json())
             .then(blogs => {
 
